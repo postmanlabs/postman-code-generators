@@ -41,8 +41,9 @@ function parseFormdata (bodyArray, indentString, trimBody) {
     if (item.disabled) {
       return bodyString;
     }
-    bodyString += indentString +
-      '.send(' + `'${sanitize(item.key, trimBody)}=${sanitize(item.value, trimBody)}'`.replace(/&/g, '%26') + ')\n';
+    var pair = `'${sanitize(item.key, trimBody)}=${sanitize(item.value, trimBody)}'`
+      .replace(/%/g, '%25').replace(/&/g, '%26').replace(/\+/g, '%2B');
+    bodyString += indentString + '.send(' + pair + ')\n';
     return bodyString;
   }, '');
 }

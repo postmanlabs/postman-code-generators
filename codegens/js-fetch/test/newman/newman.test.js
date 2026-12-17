@@ -14,14 +14,14 @@ describe('Convert for different types of request', function () {
     },
     testSnippet;
 
-  if (NODE_VERSION < 21) {
+  if (NODE_VERSION < 18) {
     testSnippet = 'var fetch = require(\'node-fetch2\');\n';
   }
   else {
-    testSnippet = 'var fetch = (...args) => import(\'node-fetch\').then(({default: fetch}) => fetch(...args));';
+    testSnippet = '';
   }
 
-  if (NODE_VERSION < 21) {
+  if (NODE_VERSION < 18) {
     // Newer node versions ship with built-in FormData, Headers and URLSearchParams class
     testSnippet += '\nvar FormData = require(\'formdata-node\').FormData,\n';
     testSnippet += 'Headers = require(\'node-fetch2\').Headers,\n';

@@ -14,7 +14,8 @@ function parseUrlencode (requestBody, trimFields) {
   //  reducing array of urlencoded form data to array of strings
   return _.reduce(requestBody[requestBody.mode], function (accumalator, data) {
     if (!data.disabled) {
-      accumalator.push(`${sanitize(data.key, trimFields)}=${sanitize(data.value, trimFields)}`.replace(/&/g, '%26'));
+      accumalator.push(`${sanitize(data.key, trimFields)}=${sanitize(data.value, trimFields)}`
+        .replace(/%/g, '%25').replace(/&/g, '%26').replace(/\+/g, '%2B'));
     }
     return accumalator;
   }, []).join('&');
@@ -67,7 +68,9 @@ function parseFormData (requestBody, indentString, trimFields) {
  */
 function parseRawBody (requestBody, trimFields, contentType) {
   if (contentType && contentType.startsWith('application/json')) {
-    return `val body = ${JSON.stringify(requestBody[requestBody.mode])}.toRequestBody(mediaType)\n`;
+    const jsonLiteral = JSON.stringify(requestBody[requestBody.mode])
+      .replace(/\\.|\$/g, function (match) { return match.length === 2 ? match : '\\$'; });
+    return `val body = ${jsonLiteral}.toRequestBody(mediaType)\n`;
   }
 
   return `val body = "${sanitize(requestBody[requestBody.mode], trimFields)}".toRequestBody(mediaType)\n`;

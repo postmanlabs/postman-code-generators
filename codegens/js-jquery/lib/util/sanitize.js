@@ -26,7 +26,7 @@ module.exports = {
         case 'header':
           return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         default:
-          return inputString.replace(/"/g, '\\"');
+          return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       }
     }
     return inputString;

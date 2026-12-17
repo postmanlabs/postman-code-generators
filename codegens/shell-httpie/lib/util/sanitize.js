@@ -5,7 +5,7 @@ module.exports = {
     }
     switch (mode) {
       case 'raw':
-        return '\'' + value.replace(/\\/g, '\\\\').replace(/'/g, '\'\\\'\'').replace(/%/, '%%') + '\'';
+        return '\'' + value.replace(/\\/g, '\\\\').replace(/'/g, '\'\\\'\'').replace(/%/g, '%%') + '\'';
       default:
         return '\'' + value.replace(/\\/g, '\\\\').replace(/'/g, '\'\\\'\'') + '\'';
     }

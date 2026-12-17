@@ -25,12 +25,11 @@ const self = module.exports = {
           // eslint-disable-next-line quotes
           return inputString.replace(/"/g, "'");
         case 'formdata-value':
-          // eslint-disable-next-line no-useless-escape
-          return inputString.replace(/\\\"/g, '\\\\\"').replace(/\"/g, '\\"');
+          return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         case 'header':
           return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         default:
-          return inputString.replace(/"/g, '\\"');
+          return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       }
     }
     return inputString;

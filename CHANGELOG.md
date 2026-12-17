@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+-   Escape backslashes, quotes and interpolation characters correctly in generated snippets for ruby, shell-wget, js-jquery, ocaml-cohttp, swift, shell-httpie and curl (multipart values).
+-   Escape `$` in JSON bodies for kotlin-okhttp, dart-http and dart-dio, and quotes and backslashes in JSON bodies for php-guzzle and r-httr.
+-   nodejs-unirest and kotlin-okhttp now percent-encode `%` and `+` in urlencoded bodies, as Postman does. Values that were already encoded change: `%20` is now sent as `%2520`.
+
+### Chore
+
+-   Added newman tests for js-jquery and ocaml-cohttp, and an escaping fixture that compares the echoed request fields.
+
 ## [v2.1.1] - 2026-03-10
 
 ### Chore

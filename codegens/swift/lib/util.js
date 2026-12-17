@@ -29,7 +29,7 @@ function sanitize (inputString, escapeCharFor, inputTrim) {
         return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         /* istanbul ignore next */
       default:
-        return inputString.replace(/"/g, '\\"');
+        return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     }
   }
   return inputString;

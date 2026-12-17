@@ -12,7 +12,8 @@ describe('Shell-Httpie convert function', function () {
       },
       testConfig = {
         headerSnippet: 'printf \'\' | ',
-        skipCollections: ['formdataCollection', 'sameNameHeadersCollection', 'emptyFormdataCollection']
+        skipCollections: ['formdataCollection',
+          'escapingFormdataCollection', 'sameNameHeadersCollection', 'emptyFormdataCollection']
       };
     runNewmanTest(convert, options, testConfig);
   });

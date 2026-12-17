@@ -1,3 +1,9 @@
+function escapeJsonInterpolation (jsonText) {
+  return jsonText.replace(/\\.|[`#$!]/g, function (match) {
+    return match.length === 2 ? match : '\\' + match;
+  });
+}
+
 module.exports = {
 /**
 * sanitization of values : trim, escape characters
@@ -13,28 +19,26 @@ module.exports = {
       return '';
     }
     inputString = inputTrim && typeof inputTrim === 'boolean' ? inputString.trim() : inputString;
-    inputString = inputString
-      .replace(/`/g, '\\`')
-      .replace(/#/g, '\\#')
-      .replace(/\$/g, '\\$')
-      .replace(/!/g, '\\!');
     if (escapeCharFor && typeof escapeCharFor === 'string') {
       switch (escapeCharFor) {
         case 'raw':
-          return JSON.stringify(inputString);
+          return escapeJsonInterpolation(JSON.stringify(inputString));
         case 'urlencoded':
           return encodeURIComponent(inputString);
         case 'formdata':
-          return inputString.replace(/\\/g, '\\\\').replace(/'/g, '\\\'');
         case 'file':
           return inputString.replace(/\\/g, '\\\\').replace(/'/g, '\\\'');
-        case 'header':
-          return inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         default:
-          return inputString.replace(/"/g, '\\"');
+          return inputString
+            .replace(/\\/g, '\\\\')
+            .replace(/"/g, '\\"')
+            .replace(/`/g, '\\`')
+            .replace(/#/g, '\\#')
+            .replace(/\$/g, '\\$')
+            .replace(/!/g, '\\!');
       }
     }
-    return inputString;
+    return escapeJsonInterpolation(inputString);
   },
 
   /**
