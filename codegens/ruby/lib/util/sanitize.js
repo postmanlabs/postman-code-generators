@@ -1,5 +1,5 @@
-function escapeInterpolation (inputString) {
-  return inputString
+function escapeJsonInterpolation (jsonText) {
+  return jsonText
     .replace(/`/g, '\\`')
     .replace(/#/g, '\\#')
     .replace(/\$/g, '\\$')
@@ -24,17 +24,23 @@ module.exports = {
     if (escapeCharFor && typeof escapeCharFor === 'string') {
       switch (escapeCharFor) {
         case 'raw':
-          return escapeInterpolation(JSON.stringify(inputString));
+          return escapeJsonInterpolation(JSON.stringify(inputString));
         case 'urlencoded':
           return encodeURIComponent(inputString);
         case 'formdata':
         case 'file':
           return inputString.replace(/\\/g, '\\\\').replace(/'/g, '\\\'');
         default:
-          return escapeInterpolation(inputString.replace(/\\/g, '\\\\').replace(/"/g, '\\"'));
+          return inputString
+            .replace(/\\/g, '\\\\')
+            .replace(/"/g, '\\"')
+            .replace(/`/g, '\\`')
+            .replace(/#/g, '\\#')
+            .replace(/\$/g, '\\$')
+            .replace(/!/g, '\\!');
       }
     }
-    return escapeInterpolation(inputString);
+    return escapeJsonInterpolation(inputString);
   },
 
   /**
