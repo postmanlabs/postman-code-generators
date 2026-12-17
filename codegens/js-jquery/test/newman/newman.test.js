@@ -5,9 +5,7 @@ describe('Convert for different types of request', function () {
   var testConfig = {
       headerSnippet: [
         'var { JSDOM } = require(\'jsdom\');',
-        'var XMLHttpRequest = require(\'xmlhttprequest\').XMLHttpRequest;',
-        'var $ = require(\'jquery\')(new JSDOM(\'\').window);',
-        '$.ajaxSettings.xhr = function () { return new XMLHttpRequest(); };',
+        'var $ = require(\'jquery\')(new JSDOM(\'\', { url: \'https://postman-echo.com\' }).window);',
         'console.log = function (response) {',
         '  process.stdout.write(typeof response === \'string\' ? response : JSON.stringify(response));',
         '};',
@@ -16,7 +14,8 @@ describe('Convert for different types of request', function () {
       compileScript: null,
       runScript: 'node snippet.js',
       fileName: 'snippet.js',
-      skipCollections: ['redirectCollection', 'formdataCollection', 'formdataFileCollection', 'emptyFormdataCollection',
+      skipCollections: ['redirectCollection', 'formdataCollection',
+        'escapingFormdataCollection', 'formdataFileCollection', 'emptyFormdataCollection',
         'unsupportedMethods']
     },
     options = {};

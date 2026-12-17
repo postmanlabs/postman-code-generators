@@ -91,6 +91,34 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "JSON raw body with special characters",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"special\": \"a\\\\b \\\"dq\\\" 'sq' #{1+1} $HOME !x `y` 100%d\"\n}"
+				},
+				"url": {
+					"raw": "https://postman-echo.com/post",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }

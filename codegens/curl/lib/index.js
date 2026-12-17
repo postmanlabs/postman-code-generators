@@ -11,6 +11,12 @@ const {
 
 var self;
 
+function quoteFormValue (value, trim) {
+  const input = typeof value === 'string' ? value : '';
+
+  return (trim ? input.trim() : input).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
 self = module.exports = {
   convert: function (request, options, callback) {
 
@@ -202,7 +208,7 @@ self = module.exports = {
                 else {
                   snippet += indent + `${form('-F', format)}`;
                   snippet += ` ${quoteType}${sanitize(data.key, trim, quoteType)}=` +
-                    sanitize(`"${sanitize(data.value, trim, '"', true)}"`, trim, quoteType, quoteType === '"');
+                    sanitize(`"${quoteFormValue(data.value, trim)}"`, trim, quoteType, quoteType === '"');
                   if (data.contentType) {
                     snippet += `;type=${data.contentType}`;
                   }

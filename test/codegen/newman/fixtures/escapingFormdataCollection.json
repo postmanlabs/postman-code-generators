@@ -1,0 +1,39 @@
+{
+	"info": {
+		"_postman_id": "c2a7e1f0-3632-4b8d-8f3e-6a1d2b9e3632",
+		"name": "Escaping Formdata Collection",
+		"description": "A multipart text field with backslash, quotes, interpolation and shell characters must reach the server unchanged.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Formdata text field with special characters",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "special",
+							"value": "a\\b \"dq\" 'sq' #{1+1} $HOME !x `y` 100%d",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://postman-echo.com/post",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

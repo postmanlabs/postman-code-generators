@@ -6,7 +6,7 @@ var fs = require('fs'),
   newmanResponses = require('./newmanResponses.json'),
   async = require('async');
 const PATH_TO_COLLECTIONS = path.resolve(__dirname, './fixtures'),
-  STRICT_RESPONSE_COLLECTIONS = ['escapingCollection'];
+  STRICT_RESPONSE_COLLECTIONS = ['escapingCollection', 'escapingFormdataCollection'];
 
 /**
  *
@@ -126,6 +126,7 @@ function runSnippet (testConfig, snippets, collectionName) {
             'x-forwarded-port',
             'if-none-match',
             'referer',
+            'x-requested-with',
             'x-amzn-trace-id',
             'transfer-encoding',
             'cf-connecting-ip',

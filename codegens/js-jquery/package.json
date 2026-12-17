@@ -28,8 +28,7 @@
   "dependencies": {},
   "devDependencies": {
     "jquery": "3.7.1",
-    "jsdom": "22.1.0",
-    "xmlhttprequest": "1.8.0"
+    "jsdom": "22.1.0"
   },
   "engines": {
     "node": ">=8"

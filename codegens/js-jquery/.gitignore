@@ -70,3 +70,5 @@ typings/
 .env
 
 out/
+
+snippet.js

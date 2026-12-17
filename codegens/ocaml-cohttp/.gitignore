@@ -70,3 +70,8 @@ typings/
 .env
 
 out/
+main.ml
+main
+main.cmi
+main.cmx
+main.o
