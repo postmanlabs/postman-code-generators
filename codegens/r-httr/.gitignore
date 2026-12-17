@@ -45,3 +45,4 @@ typings/
 .env
 
 out/
+test/unit/fixtures/snippet.r
