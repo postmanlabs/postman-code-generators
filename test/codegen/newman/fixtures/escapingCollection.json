@@ -62,7 +62,12 @@
 			"name": "Urlencoded body with special characters",
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
 				"body": {
 					"mode": "urlencoded",
 					"urlencoded": [

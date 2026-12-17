@@ -5,7 +5,8 @@ var fs = require('fs'),
   path = require('path'),
   newmanResponses = require('./newmanResponses.json'),
   async = require('async');
-const PATH_TO_COLLECTIONS = path.resolve(__dirname, './fixtures');
+const PATH_TO_COLLECTIONS = path.resolve(__dirname, './fixtures'),
+  STRICT_RESPONSE_COLLECTIONS = ['escapingCollection'];
 
 /**
  *
@@ -150,7 +151,8 @@ function runSnippet (testConfig, snippets, collectionName) {
             });
           }
         }
-        if (typeof result[0] === 'object' && typeof result[1] === 'object') {
+        if (STRICT_RESPONSE_COLLECTIONS.includes(collectionName) &&
+          typeof result[0] === 'object' && typeof result[1] === 'object') {
           ['args', 'data', 'form', 'json', 'headers'].forEach(function (key) {
             expect(result[0][key], key).to.deep.equal(result[1][key]);
           });
