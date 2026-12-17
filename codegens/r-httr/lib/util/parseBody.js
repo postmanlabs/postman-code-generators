@@ -96,7 +96,7 @@ function parseRawBody (body, indentation, bodyTrim, contentType) {
   if (contentType && (contentType === 'application/json' || contentType.match(/\+json$/))) {
     try {
       let jsonBody = JSON.parse(body);
-      bodySnippet += `'${JSON.stringify(jsonBody, null, indentation.length)}';`;
+      bodySnippet += `'${sanitizeString(JSON.stringify(jsonBody, null, indentation.length))}';`;
     }
     catch (error) {
       bodySnippet += `"${sanitizeString(body.toString(), bodyTrim)}"`;

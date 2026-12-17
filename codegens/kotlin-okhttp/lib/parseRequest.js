@@ -68,7 +68,9 @@ function parseFormData (requestBody, indentString, trimFields) {
  */
 function parseRawBody (requestBody, trimFields, contentType) {
   if (contentType && contentType.startsWith('application/json')) {
-    return `val body = ${JSON.stringify(requestBody[requestBody.mode])}.toRequestBody(mediaType)\n`;
+    const jsonLiteral = JSON.stringify(requestBody[requestBody.mode])
+      .replace(/\\.|\$/g, function (match) { return match.length === 2 ? match : '\\$'; });
+    return `val body = ${jsonLiteral}.toRequestBody(mediaType)\n`;
   }
 
   return `val body = "${sanitize(requestBody[requestBody.mode], trimFields)}".toRequestBody(mediaType)\n`;

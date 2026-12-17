@@ -127,6 +127,7 @@ function runSnippet (testConfig, snippets, collectionName) {
             'if-none-match',
             'referer',
             'x-requested-with',
+            'sec-fetch-mode',
             'x-amzn-trace-id',
             'transfer-encoding',
             'cf-connecting-ip',

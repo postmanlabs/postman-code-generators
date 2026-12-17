@@ -37,7 +37,9 @@ function parseRawBody (body, trim, contentType, indentCount) {
   if (contentType && (contentType === 'application/json' || contentType.match(/\+json$/))) {
     try {
       let jsonBody = JSON.parse(body);
-      return `request.body = json.encode(${JSON.stringify(jsonBody, null, indentCount)});`;
+      const jsonLiteral = JSON.stringify(jsonBody, null, indentCount)
+        .replace(/\\.|\$/g, function (match) { return match.length === 2 ? match : '\\$'; });
+      return `request.body = json.encode(${jsonLiteral});`;
 
     }
     catch (error) {
