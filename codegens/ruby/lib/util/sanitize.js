@@ -1,9 +1,7 @@
 function escapeJsonInterpolation (jsonText) {
-  return jsonText
-    .replace(/`/g, '\\`')
-    .replace(/#/g, '\\#')
-    .replace(/\$/g, '\\$')
-    .replace(/!/g, '\\!');
+  return jsonText.replace(/\\.|[`#$!]/g, function (match) {
+    return match.length === 2 ? match : '\\' + match;
+  });
 }
 
 module.exports = {
