@@ -14,11 +14,11 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://httpbin.org/redirect-to?url=https://postman-echo.com/get",
+					"raw": "https://postman-echo.com/redirect-to?url=https://postman-echo.com/get",
 					"protocol": "https",
 					"host": [
-						"httpbin",
-						"org"
+						"postman-echo",
+						"com"
 					],
 					"path": [
 						"redirect-to"
