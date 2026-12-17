@@ -150,6 +150,11 @@ function runSnippet (testConfig, snippets, collectionName) {
             });
           }
         }
+        if (typeof result[0] === 'object' && typeof result[1] === 'object') {
+          ['args', 'data', 'form', 'json', 'headers'].forEach(function (key) {
+            expect(result[0][key], key).to.deep.equal(result[1][key]);
+          });
+        }
         expect(result[0].toString().trim()).deep.equal(result[1].toString().trim());
         return done(null);
       });
