@@ -6,4 +6,4 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD
 sudo add-apt-repository 'deb https://cloud.r-project.org/bin/linux/ubuntu focal-cran40/'
 sudo apt-get update
 sudo apt-get install r-base libcurl4-gnutls-dev
-sudo R --vanilla -e 'install.packages("httr", version="1.4.2", repos="http://cran.us.r-project.org")'
+sudo R --vanilla -e 'install.packages("httr", repos="https://cloud.r-project.org"); if (!requireNamespace("httr", quietly = TRUE)) quit(status = 1)'
