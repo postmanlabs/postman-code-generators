@@ -20,7 +20,7 @@ module.exports = {
         case 'urlencoded':
           return encodeURIComponent(inputString).replace(/'/g, '\'\\\'\'');
         case 'formdata':
-          return inputString.replace(/'/g, '\\\'');
+          return inputString.replace(/'/g, '\'\\\'\'');
           /* istanbul ignore next */
         case 'file':
           return inputString.replace(/\\/g, '\\\\').replace(/'/g, '\\\'');
@@ -29,7 +29,7 @@ module.exports = {
         case 'url':
           return inputString.replace(/'/g, '\'\\\'\'');
         default:
-          return inputString.replace(/'/g, '\'');
+          return inputString.replace(/'/g, '\'\\\'\'');
       }
     }
     return inputString;
