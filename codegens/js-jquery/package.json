@@ -25,6 +25,7 @@
   "author": "Postman Labs <help@getpostman.com>",
   "license": "Apache-2.0",
   "homepage": "https://github.com/postmanlabs/code-generators/tree/master/codegens/js-jquery",
+  "dependencies": {},
   "devDependencies": {
     "jquery": "3.7.1",
     "jsdom": "22.1.0",
