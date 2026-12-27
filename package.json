@@ -54,7 +54,7 @@
     "watchify": "3.11.1"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   },
   "overrides": {
     "lodash": "$lodash",
