@@ -70,5 +70,8 @@ target/
 # Newman test generated files
 out/
 newmanResponses.json
+
+#history of files
+.history
 dummyFile*.txt
 dummyBinaryFile
