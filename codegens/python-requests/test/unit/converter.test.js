@@ -101,6 +101,29 @@ describe('Python- Requests converter', function () {
     });
   });
 
+  it('should preserve repeated text parts and their order around a file', function () {
+    var request = new Request({
+      method: 'POST',
+      url: 'https://example.com/upload',
+      body: {
+        mode: 'formdata',
+        formdata: [
+          { key: 'tag', type: 'text', value: 'first' },
+          { key: 'upload', type: 'file', src: 'sample.zip' },
+          { key: 'ignored', type: 'text', value: 'skip', disabled: true },
+          { key: 'tag', type: 'text', value: 'last' }
+        ]
+      }
+    });
+
+    convert(request, {}, function (error, snippet) {
+      expect(error).to.not.exist;
+      expect(snippet).to.include('payload = {}');
+      expect(snippet).to.match(/'tag',\(None,'first',None\)[\s\S]*'upload'[\s\S]*'tag',\(None,'last',None\)/);
+      expect(snippet).to.not.include('ignored');
+    });
+  });
+
   it('should generate snippets for no files in form data', function () {
     var request = new Request({
       'method': 'POST',
