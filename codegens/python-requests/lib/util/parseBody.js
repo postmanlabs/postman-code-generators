@@ -123,6 +123,7 @@ module.exports = function (request, indentation, bodyTrim, contentType) {
     var requestBody = '',
       bodyDataMap,
       bodyFileMap,
+      hasFiles,
       enabledBodyList;
 
     switch (request.body.mode) {
@@ -178,11 +179,18 @@ module.exports = function (request, indentation, bodyTrim, contentType) {
       case 'formdata':
         enabledBodyList = _.reject(request.body[request.body.mode], 'disabled');
         if (!_.isEmpty(enabledBodyList)) {
-          bodyDataMap = _.map(_.filter(enabledBodyList, {'type': 'text'}), function (value) {
+          // Requests sends data before files and a dict drops duplicate field names.
+          hasFiles = _.filter(enabledBodyList, { type: 'file' }).length > 0;
+          bodyDataMap = hasFiles ? [] : _.map(enabledBodyList, function (value) {
             return (`'${sanitize(value.key, request.body.mode, bodyTrim)}': ` +
                             `'${sanitize(value.value, request.body.mode, bodyTrim)}'`);
           });
-          bodyFileMap = _.map(_.filter(enabledBodyList, {'type': 'file'}), function (value) {
+          bodyFileMap = _.map(hasFiles ? enabledBodyList : [], function (value) {
+            if (value.type !== 'file') {
+              return `${indentation}('${sanitize(value.key, request.body.mode, bodyTrim)}',` +
+                `(None,'${sanitize(value.value, request.body.mode, bodyTrim)}',None))`;
+            }
+
             var filesrc = value.src,
               fileType = filesrc.split('.')[filesrc.split('.').length - 1],
               contentType = contentTypeHeaderMap[fileType];
