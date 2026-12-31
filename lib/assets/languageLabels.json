@@ -20,6 +20,7 @@
   "ocaml": "OCaml",
   "shell": "Shell",
   "dart": "Dart",
+  "delphi": "Delphi",
   "r": "R",
   "rust": "Rust",
   "postman-cli": "Postman CLI"
