@@ -22,6 +22,8 @@ List of supported code generators:
 | C# | RestSharp | 
 | cURL | cURL | 
 | Dart | http | 
+| Delphi | RESTClient |
+| Delphi | RESTRequest4Delphi |
 | Go | Native | 
 | HTTP | HTTP | 
 | Java | OkHttp |

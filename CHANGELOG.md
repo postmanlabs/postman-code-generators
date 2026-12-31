@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+-   Added support for Delphi, with the RESTClient and RESTRequest4Delphi variants.
+
 ### Fixed
 
 -   Escape backslashes, quotes and interpolation characters correctly in generated snippets for ruby, shell-wget, js-jquery, ocaml-cohttp, swift, shell-httpie and curl (multipart values).
