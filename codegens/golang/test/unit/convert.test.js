@@ -62,8 +62,27 @@ describe('Golang convert function', function () {
           expect.fail(null, null, error);
         }
         expect(snippet).to.be.a('string');
-        expect(snippet).to.include('req.Header.Add("foo", "W/\\"1234\\"")');
-        expect(snippet).to.include('req.Header.Add("foz", "W/\'qw\'")');
+        expect(snippet).to.include('req.Header["foo"] = append(req.Header["foo"], "W/\\"1234\\"")');
+        expect(snippet).to.include('req.Header["foz"] = append(req.Header["foz"], "W/\'qw\'")');
+      });
+    });
+
+    it('should preserve header casing and repeated values', function () {
+      var request = new Request({
+        method: 'GET',
+        url: 'https://example.com',
+        header: [
+          { key: 'SOAPAction', value: 'first' },
+          { key: 'SOAPAction', value: 'second' },
+          { key: 'X-Custom-ID', value: 'ignored', disabled: true }
+        ]
+      });
+
+      convert(request, {}, function (error, snippet) {
+        expect(error).to.not.exist;
+        expect(snippet).to.include('req.Header["SOAPAction"] = append(req.Header["SOAPAction"], "first")');
+        expect(snippet).to.include('req.Header["SOAPAction"] = append(req.Header["SOAPAction"], "second")');
+        expect(snippet).to.not.include('X-Custom-ID');
       });
     });
 
@@ -154,7 +173,8 @@ describe('Golang convert function', function () {
           expect.fail(null, null, error);
         }
         expect(snippet).to.be.a('string');
-        expect(snippet).to.include('req.Header.Add("key_containing_whitespaces", "  value_containing_whitespaces  ")');
+        expect(snippet).to.include('req.Header["key_containing_whitespaces"] = ' +
+          'append(req.Header["key_containing_whitespaces"], "  value_containing_whitespaces  ")');
       });
     });
 
