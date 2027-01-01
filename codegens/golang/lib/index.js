@@ -161,7 +161,9 @@ function parseHeaders (headers, indent) {
   if (!_.isEmpty(headers)) {
     headers = _.reject(headers, 'disabled');
     _.forEach(headers, function (header) {
-      headerSnippet += `${indent}req.Header.Add("${sanitize(header.key, true)}", "${sanitize(header.value)}")\n`;
+      // Header.Add canonicalizes keys, which can break case-sensitive servers.
+      var key = sanitize(header.key, true);
+      headerSnippet += `${indent}req.Header["${key}"] = append(req.Header["${key}"], "${sanitize(header.value)}")\n`;
     });
   }
   return headerSnippet;
